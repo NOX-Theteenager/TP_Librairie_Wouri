@@ -52,7 +52,11 @@ class ClientWouri:
 
     # --- robots.txt --------------------------------------------------------
     def _charger_robots(self) -> None:
-        rep = self._envoyer("GET", "/robots.txt", verifier_robots=False)
+        try:
+            rep = self._envoyer("GET", "/robots.txt", verifier_robots=False)
+        except requests.ConnectionError:
+            raise SystemExit(f"Site injoignable sur {self.base_url} : lancez d'abord "
+                             "« python serveur.py » dans le dossier du site.") from None
         self.robots.parse(rep.text.splitlines())
         demande = self.robots.crawl_delay(config.USER_AGENT)
         if demande:

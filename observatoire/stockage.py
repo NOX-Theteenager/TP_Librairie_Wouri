@@ -19,6 +19,27 @@ CREATE TABLE IF NOT EXISTS requetes (
     statut     INTEGER,
     duree_ms   INTEGER
 );
+CREATE TABLE IF NOT EXISTS livres (
+    id            INTEGER NOT NULL,
+    collecte_le   TEXT    NOT NULL,
+    isbn          TEXT    NOT NULL,
+    titre         TEXT,
+    auteur        TEXT,
+    categorie     TEXT,
+    prix          INTEGER,
+    note          INTEGER,
+    en_stock      INTEGER,
+    disponibilite TEXT,
+    parution      TEXT,
+    url           TEXT,
+    jeton         TEXT,
+    PRIMARY KEY (id, collecte_le)
+);
+CREATE TABLE IF NOT EXISTS rejets (
+    collecte_le TEXT NOT NULL,
+    url         TEXT NOT NULL,
+    motif       TEXT
+);
 """
 
 

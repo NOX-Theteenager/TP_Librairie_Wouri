@@ -1,0 +1,21 @@
+# Secrets : jamais dans le dépôt
+.env
+fiche.env
+
+# Fichiers du site Wouri : fournis par l'enseignant, l'observatoire ne les lit pas
+serveur.py
+donnees.py
+static/
+journal/
+LISEZMOI.md
+Sujet_TP_Observatoire_Wouri.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+
+# Fichiers temporaires de collecte (factures PDF brutes, traces)
+sorties/brut/
+*.log

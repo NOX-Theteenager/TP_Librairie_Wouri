@@ -19,3 +19,8 @@ __pycache__/
 # Fichiers temporaires de collecte (factures PDF brutes, traces)
 sorties/brut/
 *.log
+
+# Fichiers de verrou de Word, WPS et LibreOffice
+.~*
+~$*
+.~lock.*

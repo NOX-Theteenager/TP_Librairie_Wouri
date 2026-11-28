@@ -1,0 +1,4 @@
+{"numero": "2026-2067", "rang": 1, "isbn": "9782653562066", "titre": "Les Voix d'Akwa, tome 4", "quantite": 2, "type": "prix", "valeur_facture": 18750, "valeur_attendue": 19750, "ecart": -1000}
+{"numero": "2026-5839", "rang": 2, "isbn": "9782812567675", "titre": "Le Chant de la Sanaga", "quantite": 2, "type": "prix", "valeur_facture": 5250, "valeur_attendue": 5750, "ecart": -500}
+{"numero": "2026-7054", "rang": 2, "isbn": "9782389624479", "titre": "Le Marché de l'Adamaoua, tome 3", "quantite": 3, "type": "prix", "valeur_facture": 15750, "valeur_attendue": 17250, "ecart": -1500}
+{"numero": "2026-9879", "rang": null, "isbn": null, "titre": null, "quantite": null, "type": "total_facture", "valeur_facture": 196250, "valeur_attendue": 200750, "ecart": -4500}

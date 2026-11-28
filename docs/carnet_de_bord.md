@@ -27,3 +27,18 @@
 - **Erreur prévenue :** `json.dumps` échouait sur les erreurs Pydantic, car leur contexte contient un objet `ValueError`. **Correction :** `e.errors(include_url=False, include_context=False)`.
 - **Collecte complète :** 400 livres valides, 0 rejet, 421 requêtes (1 robots.txt + 20 pages de liste + 400 fiches), 0 réponse 429, environ 7 minutes. 420 jetons de contrôle enregistrés (le robots.txt n'en a pas).
 - **Correction :** en Histoire, deux livres ont la même note et le même prix (6 500 FCFA) ; leur ordre dans le top 3 n'était pas garanti. Ajout du titre comme troisième critère de tri (`ORDER BY note DESC, prix ASC, titre ASC`).
+
+## 28/11/2026 — Mission 3 (espace client, inventaire, journaux)
+
+- Exploration avec Playwright (script hors projet) : connexion par formulaire avec jeton CSRF, 302 vers `/compte`, cookie `session_wouri`. Catégorie suivie : Poésie. 6 factures.
+- **Erreur :** le téléchargement d'une facture renvoyait **500** (erreur interne du serveur). Le journal du serveur indiquait `ModuleNotFoundError: No module named 'reportlab'` : le site génère ses PDF avec `reportlab`, absent de l'environnement. **Correction :** `pip install reportlab` (dépendance du site, indiquée dans son LISEZMOI ; ce n'est pas une dépendance de l'observatoire).
+- Identification de l'API de l'inventaire : `GET /dsi/api/inventaire`, appelée par `/static/inventaire.js`. Le jeton y est dans la clé `controle`. Dans les PDF, il est dans le texte (`Contrôle : …`).
+- `client.py` adapté : jeton lu aussi dans le JSON ; méthodes publiques `enregistrer_jeton()` et `noter_requete()`, pour que les requêtes du navigateur soient comptées et que le délai d'1 s s'applique aussi après elles.
+- Exécution de `python -m observatoire.espace_client` : 6 factures, 15 lignes, 6 composants, 2 journaux, 0 rejet, 18 requêtes, 0 réponse 429.
+
+## 28/11/2026 — Mission 4 (rapprochement)
+
+- Jointure `LEFT JOIN` des lignes de facture avec le catalogue sur l'ISBN normalisé. Cinq contrôles : prix, ISBN inconnu, calcul de ligne, total de facture, total de la liste `/compte`.
+- Résultat : 3 écarts de prix (2026-2067, 2026-5839, 2026-7054) et 1 total faux (2026-9879 : 196 250 imprimé pour 200 750 de lignes).
+- **Erreur humaine évitée :** lors de la mission 3, j'avais conclu à l'œil que tous les totaux étaient justes. Le contrôle automatique a trouvé l'erreur de 2026-9879. Leçon : ne pas conclure sans calcul.
+- Les contrôles absents des données réelles (ISBN inconnu, calcul de ligne, total de liste) ont été testés sur une base en mémoire avec des cas fabriqués.

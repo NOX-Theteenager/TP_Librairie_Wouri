@@ -40,6 +40,39 @@ CREATE TABLE IF NOT EXISTS rejets (
     url         TEXT NOT NULL,
     motif       TEXT
 );
+CREATE TABLE IF NOT EXISTS compte (
+    collecte_le      TEXT PRIMARY KEY,
+    categorie_suivie TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS factures (
+    numero        TEXT NOT NULL,
+    collecte_le   TEXT NOT NULL,
+    date          TEXT,
+    total_liste   INTEGER,
+    total_affiche INTEGER,
+    jeton         TEXT,
+    PRIMARY KEY (numero, collecte_le)
+);
+CREATE TABLE IF NOT EXISTS lignes_facture (
+    numero        TEXT    NOT NULL,
+    collecte_le   TEXT    NOT NULL,
+    rang          INTEGER NOT NULL,
+    isbn          TEXT,
+    titre         TEXT,
+    quantite      INTEGER,
+    prix_unitaire INTEGER,
+    total         INTEGER,
+    PRIMARY KEY (numero, collecte_le, rang)
+);
+CREATE TABLE IF NOT EXISTS inventaire (
+    produit     TEXT NOT NULL,
+    serveur     TEXT NOT NULL,
+    collecte_le TEXT NOT NULL,
+    libelle     TEXT,
+    version     TEXT,
+    exposition  TEXT,
+    PRIMARY KEY (produit, serveur, collecte_le)
+);
 """
 
 

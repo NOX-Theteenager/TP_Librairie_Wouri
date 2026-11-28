@@ -88,9 +88,8 @@ class ClientWouri:
             self._journaliser(methode, chemin, rep.status_code, debut)
             if rep.status_code != 429:
                 rep.raise_for_status()
-                self._enregistrer_jeton(chemin, rep)
+                self.enregistrer_jeton(chemin, self.extraire_jeton(rep))
                 return rep
-            self.nb_429 += 1
             attente = self._retry_after(rep)
             log.warning("429 sur %s, attente de %.1f s (essai %d)", chemin, attente, essai)
             time.sleep(attente)
@@ -122,28 +121,45 @@ class ClientWouri:
             return 2 * self.delai
 
     def _journaliser(self, methode: str, chemin: str, statut: int, debut: float) -> None:
+        self.noter_requete(methode, chemin, statut, int((time.monotonic() - debut) * 1000))
+
+    def noter_requete(self, methode: str, chemin: str, statut: int,
+                      duree_ms: int | None = None) -> None:
+        """Journalise une requête. Public : le navigateur Playwright s'en sert aussi,
+        pour que ses requêtes soient comptées comme les nôtres (question 3)."""
         self.nb_requetes += 1
+        self._derniere = time.monotonic()   # le délai court à partir de cette requête
+        if statut == 429:
+            self.nb_429 += 1
         self.db.execute(
             "INSERT INTO requetes(horodatage, methode, chemin, statut, duree_ms)"
             " VALUES (?, ?, ?, ?, ?)",
-            (datetime.now().isoformat(timespec="seconds"), methode, chemin, statut,
-             int((time.monotonic() - debut) * 1000)))
+            (datetime.now().isoformat(timespec="seconds"), methode, chemin, statut, duree_ms))
         self.db.commit()
 
     # --- jetons de contrôle --------------------------------------------------
+    # Emplacements du jeton : balise <meta> (HTML), clé "controle" (API JSON),
+    # éventuel en-tête HTTP. Pour les PDF, il est dans le texte : voir espace_client.lire_pdf().
     @staticmethod
     def extraire_jeton(rep: requests.Response) -> str | None:
-        for nom, valeur in rep.headers.items():     # PDF, JSON : jeton en en-tête
+        for nom, valeur in rep.headers.items():
             if "controle" in nom.lower():
                 return valeur
-        if "html" in rep.headers.get("Content-Type", ""):
+        type_contenu = rep.headers.get("Content-Type", "")
+        if "html" in type_contenu:
             meta = BeautifulSoup(rep.text, "lxml").find("meta", attrs={"name": "wouri-controle"})
             if meta:
                 return meta.get("content")
+        if "json" in type_contenu:
+            try:
+                donnees = rep.json()
+            except ValueError:
+                return None
+            if isinstance(donnees, dict) and donnees.get("controle"):
+                return str(donnees["controle"])
         return None
 
-    def _enregistrer_jeton(self, chemin: str, rep: requests.Response) -> None:
-        jeton = self.extraire_jeton(rep)
+    def enregistrer_jeton(self, chemin: str, jeton: str | None) -> None:
         if jeton:
             self.db.execute("INSERT OR REPLACE INTO controles(chemin, jeton, jour)"
                             " VALUES (?, ?, ?)", (chemin, jeton, date.today().isoformat()))

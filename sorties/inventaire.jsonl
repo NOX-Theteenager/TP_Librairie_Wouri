@@ -1,0 +1,6 @@
+{"produit":"nginx","libelle":"Serveur Web nginx","version":"1.24.0","serveur":"srv-web-01","exposition":"Internet","collecte_le":"2026-11-28"}
+{"produit":"postgresql","libelle":"Base de données PostgreSQL","version":"15.13","serveur":"srv-db-01","exposition":"interne","collecte_le":"2026-11-28"}
+{"produit":"python","libelle":"Python (application de la boutique)","version":"3.13.7","serveur":"srv-fichiers","exposition":"interne","collecte_le":"2026-11-28"}
+{"produit":"php","libelle":"PHP (ancien site vitrine)","version":"7.4.33","serveur":"srv-web-01","exposition":"Internet","collecte_le":"2026-11-28"}
+{"produit":"ubuntu","libelle":"Système Ubuntu Server","version":"20.04","serveur":"srv-web-01","exposition":"Internet","collecte_le":"2026-11-28"}
+{"produit":"redis","libelle":"Cache Redis","version":"8.2.1","serveur":"srv-web-01","exposition":"Internet","collecte_le":"2026-11-28"}
